@@ -39,15 +39,18 @@ Please retain appropriate attribution in project documentation.
 - `notebooks/`: Jupyter notebooks for exploratory analysis
 - `src/`
   - `profile_data.py`: Automated schema, null, duplicate, and statistical profiling script
+  - `integrity_audit.py`: Primary/foreign key, temporal boundary, and business-rule audit script
 - `sql/`: Database schema and analytical queries
 - `powerbi/`: Power BI project files
 - `docs/`
   - `data_quality_log.md`: Dataset profiling metrics and initial quality audit
+  - `integrity_audit_report.md`: Cross-table integrity audit and documented cleaning exceptions
 - `reports/`: Findings and final report
 
 ## Project Status
-**Current Stage:** Day 2 — Dataset Profiling & Exploratory Audit (`member-1/data-eda`)
+**Current Stage:** Day 3 — Integrity and Consistency Audit (`member-1/data-eda`)
 
 ### Progress Log
 - **Day 1:** Repository setup, branch architecture (`main` + 5 contributor branches), and dataset understanding.
 - **Day 2:** Added raw RavenStack CSVs to `data/raw/`, built reproducible profiling script (`src/profile_data.py`), and generated initial schema, cardinality, and null audit in `docs/data_quality_log.md`.
+- **Day 3:** Built `src/integrity_audit.py` and generated `docs/integrity_audit_report.md` validating PKs/FKs, date logic, financial formulas, and cross-table churn alignment, documenting 5 key exceptions for Day 4 cleaning.
