@@ -35,25 +35,28 @@ Please retain appropriate attribution in project documentation.
 ## Repository Structure
 - `data/`
   - `raw/`: Original immutable RavenStack CSV datasets
-  - `processed/`: Cleaned and standardized CSV datasets (`*_cleaned.csv`)
+  - `processed/`: Cleaned (`*_cleaned.csv`) and feature-engineered (`*_features.csv`) datasets
 - `notebooks/`: Jupyter notebooks for exploratory analysis
 - `src/`
   - `profile_data.py`: Automated schema, null, duplicate, and statistical profiling script
   - `integrity_audit.py`: Primary/foreign key, temporal boundary, and business-rule audit script
   - `clean_data.py`: Reproducible data cleaning and standardization pipeline
+  - `feature_engineering.py`: Analytical feature derivations, SLA buckets, and account-level rollups
 - `sql/`: Database schema and analytical queries
 - `powerbi/`: Power BI project files
 - `docs/`
   - `data_quality_log.md`: Dataset profiling metrics and initial quality audit
   - `integrity_audit_report.md`: Cross-table integrity audit and documented cleaning exceptions
   - `cleaning_summary.md`: Transformation rules and cleaned dataset reconciliation
+  - `feature_engineering_definitions.md`: Analytical feature definitions and transformation catalog
 - `reports/`: Findings and final report
 
 ## Project Status
-**Current Stage:** Day 4 — Data Cleaning & Standardisation (`member-1/data-eda`)
+**Current Stage:** Day 5 — Feature Engineering (`member-1/data-eda`)
 
 ### Progress Log
 - **Day 1:** Repository setup, branch architecture (`main` + 5 contributor branches), and dataset understanding.
 - **Day 2:** Added raw RavenStack CSVs to `data/raw/`, built reproducible profiling script (`src/profile_data.py`), and generated initial schema, cardinality, and null audit in `docs/data_quality_log.md`.
 - **Day 3:** Built `src/integrity_audit.py` and generated `docs/integrity_audit_report.md` validating PKs/FKs, date logic, financial formulas, and cross-table churn alignment, documenting 5 key exceptions for Day 4 cleaning.
 - **Day 4:** Built `src/clean_data.py` to standardize types, dates, categories, missing values, and surrogate keys, exporting cleaned tables to `data/processed/` and documenting rules in `docs/cleaning_summary.md`.
+- **Day 5:** Built `src/feature_engineering.py` to create subscription status/duration, revenue per seat, usage error rates, support SLA buckets, churn classifications, and account-grain rollups in `data/processed/*_features.csv` and `docs/feature_engineering_definitions.md`.
