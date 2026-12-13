@@ -42,6 +42,7 @@ Please retain appropriate attribution in project documentation.
   - `integrity_audit.py`: Primary/foreign key, temporal boundary, and business-rule audit script
   - `clean_data.py`: Reproducible data cleaning and standardization pipeline
   - `feature_engineering.py`: Analytical feature derivations, SLA buckets, and account-level rollups
+  - `eda_revenue.py`: Customer mix, plan tier, seat, MRR/ARR, and revenue trend EDA script
 - `sql/`: Database schema and analytical queries
 - `powerbi/`: Power BI project files
 - `docs/`
@@ -49,10 +50,12 @@ Please retain appropriate attribution in project documentation.
   - `integrity_audit_report.md`: Cross-table integrity audit and documented cleaning exceptions
   - `cleaning_summary.md`: Transformation rules and cleaned dataset reconciliation
   - `feature_engineering_definitions.md`: Analytical feature definitions and transformation catalog
-- `reports/`: Findings and final report
+  - `eda_revenue_insights.md`: Quantitative customer, subscription, and revenue EDA findings
+- `reports/`
+  - `figures/`: Generated EDA visualizations
 
 ## Project Status
-**Current Stage:** Day 5 — Feature Engineering (`member-1/data-eda`)
+**Current Stage:** Day 6 — Customer, Subscription & Revenue EDA (`member-1/data-eda`)
 
 ### Progress Log
 - **Day 1:** Repository setup, branch architecture (`main` + 5 contributor branches), and dataset understanding.
@@ -60,3 +63,4 @@ Please retain appropriate attribution in project documentation.
 - **Day 3:** Built `src/integrity_audit.py` and generated `docs/integrity_audit_report.md` validating PKs/FKs, date logic, financial formulas, and cross-table churn alignment, documenting 5 key exceptions for Day 4 cleaning.
 - **Day 4:** Built `src/clean_data.py` to standardize types, dates, categories, missing values, and surrogate keys, exporting cleaned tables to `data/processed/` and documenting rules in `docs/cleaning_summary.md`.
 - **Day 5:** Built `src/feature_engineering.py` to create subscription status/duration, revenue per seat, usage error rates, support SLA buckets, churn classifications, and account-grain rollups in `data/processed/*_features.csv` and `docs/feature_engineering_definitions.md`.
+- **Day 6:** Completed customer, subscription, and revenue EDA (`src/eda_revenue.py`), generating distribution/trend visualizations in `reports/figures/` and revenue insights in `docs/eda_revenue_insights.md`.
