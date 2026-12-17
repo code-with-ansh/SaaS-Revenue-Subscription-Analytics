@@ -1,8 +1,7 @@
 # RavenStack — SaaS Revenue & Subscription Analytics
 
 ## Project Overview
-An end-to-end analytics project exploring SaaS revenue performance,
-subscription lifecycle, customer retention, product engagement and support analytics.
+An end-to-end analytics project exploring SaaS revenue performance, subscription lifecycle, customer retention, product engagement, and support analytics.
 
 ## Dataset
 RavenStack synthetic SaaS dataset consisting of five interconnected CSV files stored in `data/raw/`:
@@ -27,10 +26,10 @@ Please retain appropriate attribution in project documentation.
 - Git and GitHub
 
 ## Project Phases
-1. Data Cleaning and Exploratory Data Analysis
-2. PostgreSQL Database and SQL Analytics
-3. Power BI Dashboard Development
-4. Integration, Documentation and Final Presentation
+1. Data Cleaning and Exploratory Data Analysis (Days 1–7)
+2. PostgreSQL Database and SQL Analytics (Days 8–13)
+3. Power BI Dashboard Development (Days 14–19)
+4. Integration, Documentation and Final Presentation (Day 20)
 
 ## Repository Structure
 - `data/`
@@ -44,7 +43,8 @@ Please retain appropriate attribution in project documentation.
   - `feature_engineering.py`: Analytical feature derivations, SLA buckets, and account-level rollups
   - `eda_revenue.py`: Customer mix, plan tier, seat, MRR/ARR, and revenue trend EDA script
   - `eda_product_support_churn.py`: Feature adoption, beta usage, support SLA, and churn EDA script
-- `sql/`: Database schema and analytical queries
+- `sql/`
+  - `01_create_schema.sql`: PostgreSQL schema, constraints, foreign keys, and indexes
 - `powerbi/`: Power BI project files
 - `docs/`
   - `data_quality_log.md`: Dataset profiling metrics and initial quality audit
@@ -53,17 +53,19 @@ Please retain appropriate attribution in project documentation.
   - `feature_engineering_definitions.md`: Analytical feature definitions and transformation catalog
   - `eda_revenue_insights.md`: Quantitative customer, subscription, and revenue EDA findings
   - `eda_product_support_churn_insights.md`: Product usage, support SLA, churn analysis, and SQL hypotheses
+  - `database_erd.md`: PostgreSQL Entity-Relationship Diagram and grain documentation
 - `reports/`
   - `figures/`: Generated EDA visualizations
 
 ## Project Status
-**Current Stage:** Day 7 — Product, Support & Churn EDA Complete (`member-1/data-eda`); Ready for Day 8 PostgreSQL Schema Design (`member-2/sql-analytics`)
+**Current Stage:** Day 8 — PostgreSQL Schema Design (`member-1/data-eda`)
 
 ### Progress Log
-- **Day 1:** Repository setup, branch architecture (`main` + 5 contributor branches), and dataset understanding.
+- **Day 1:** Repository setup, branch architecture, and dataset understanding.
 - **Day 2:** Added raw RavenStack CSVs to `data/raw/`, built reproducible profiling script (`src/profile_data.py`), and generated initial schema, cardinality, and null audit in `docs/data_quality_log.md`.
 - **Day 3:** Built `src/integrity_audit.py` and generated `docs/integrity_audit_report.md` validating PKs/FKs, date logic, financial formulas, and cross-table churn alignment, documenting 5 key exceptions for Day 4 cleaning.
 - **Day 4:** Built `src/clean_data.py` to standardize types, dates, categories, missing values, and surrogate keys, exporting cleaned tables to `data/processed/` and documenting rules in `docs/cleaning_summary.md`.
 - **Day 5:** Built `src/feature_engineering.py` to create subscription status/duration, revenue per seat, usage error rates, support SLA buckets, churn classifications, and account-grain rollups in `data/processed/*_features.csv` and `docs/feature_engineering_definitions.md`.
 - **Day 6:** Completed customer, subscription, and revenue EDA (`src/eda_revenue.py`), generating distribution/trend visualizations in `reports/figures/` and revenue insights in `docs/eda_revenue_insights.md`.
 - **Day 7:** Completed feature usage, beta telemetry, support SLA, and churn/reactivation EDA (`src/eda_product_support_churn.py`), documenting quantitative findings and SQL hypotheses in `docs/eda_product_support_churn_insights.md`.
+- **Day 8:** Designed PostgreSQL schema (`sql/01_create_schema.sql`) with PK/FK constraints, CHECK rules, indexes, and Mermaid ERD (`docs/database_erd.md`).
