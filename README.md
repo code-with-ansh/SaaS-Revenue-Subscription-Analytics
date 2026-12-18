@@ -45,6 +45,8 @@ Please retain appropriate attribution in project documentation.
   - `eda_product_support_churn.py`: Feature adoption, beta usage, support SLA, and churn EDA script
 - `sql/`
   - `01_create_schema.sql`: PostgreSQL schema, constraints, foreign keys, and indexes
+  - `02_load_data.sql`: Reproducible `\copy` bulk loader for all 5 engineered CSVs
+  - `03_validation_queries.sql`: Post-load row count, PK/FK, null, and Python KPI reconciliation queries
 - `powerbi/`: Power BI project files
 - `docs/`
   - `data_quality_log.md`: Dataset profiling metrics and initial quality audit
@@ -58,7 +60,7 @@ Please retain appropriate attribution in project documentation.
   - `figures/`: Generated EDA visualizations
 
 ## Project Status
-**Current Stage:** Day 8 — PostgreSQL Schema Design (`member-1/data-eda`)
+**Current Stage:** Day 9 — Load & Validate Data in PostgreSQL (`member-1/data-eda`)
 
 ### Progress Log
 - **Day 1:** Repository setup, branch architecture, and dataset understanding.
@@ -69,3 +71,4 @@ Please retain appropriate attribution in project documentation.
 - **Day 6:** Completed customer, subscription, and revenue EDA (`src/eda_revenue.py`), generating distribution/trend visualizations in `reports/figures/` and revenue insights in `docs/eda_revenue_insights.md`.
 - **Day 7:** Completed feature usage, beta telemetry, support SLA, and churn/reactivation EDA (`src/eda_product_support_churn.py`), documenting quantitative findings and SQL hypotheses in `docs/eda_product_support_churn_insights.md`.
 - **Day 8:** Designed PostgreSQL schema (`sql/01_create_schema.sql`) with PK/FK constraints, CHECK rules, indexes, and Mermaid ERD (`docs/database_erd.md`).
+- **Day 9:** Loaded all 5 engineered datasets into PostgreSQL (`sql/02_load_data.sql`) and verified row counts, constraints, orphan FKs, and Day 6 MRR/ARR benchmarks (`sql/03_validation_queries.sql`).
