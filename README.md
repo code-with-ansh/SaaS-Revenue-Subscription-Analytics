@@ -48,6 +48,7 @@ Please retain appropriate attribution in project documentation.
   - `02_load_data.sql`: Reproducible `\copy` bulk loader with staging table for all 5 engineered CSVs
   - `03_validation_queries.sql`: Post-load row count, PK/FK, null, and Python KPI reconciliation queries
   - `04_sql_foundations_joins.sql`: Core multi-table joins, grouped KPIs, and fan-out-safe `v_account_360` view
+  - `05_advanced_sql_cohorts.sql`: CTEs, window functions (MoM growth, rolling averages, industry rankings), quarterly cohort retention, and `v_account_health_segments` view
 - `powerbi/`: Power BI project files
 - `docs/`
   - `data_quality_log.md`: Dataset profiling metrics and initial quality audit
@@ -71,7 +72,7 @@ Please retain appropriate attribution in project documentation.
 - **Top Churn Reason:** `features` (114 events, $1,905.90 refunds)
 
 ## Project Status
-**Current Stage:** Day 10 — SQL Foundations & Joins (`member-1/data-eda`)
+**Current Stage:** Day 11 — Advanced SQL, Window Functions & Cohort Analysis (`member-1/data-eda`)
 
 ### Progress Log
 - **Day 1:** Repository setup, branch architecture, and dataset understanding.
@@ -84,3 +85,4 @@ Please retain appropriate attribution in project documentation.
 - **Day 8:** Designed PostgreSQL schema (`sql/01_create_schema.sql`) with PK/FK constraints, CHECK rules, indexes, and Mermaid ERD (`docs/database_erd.md`).
 - **Day 9:** Loaded all 5 engineered CSVs into PostgreSQL 17 (`sql/02_load_data.sql`) using a temp staging table for `support_tickets` boolean casting and explicit column mapping; verified 100% row count, PK/FK, null, and Day 6 MRR/ARR benchmark reconciliation (`sql/03_validation_queries.sql`).
 - **Day 10:** Built core multi-table joins, grouped KPI summaries, and the fan-out-safe `v_account_360` view (`sql/04_sql_foundations_joins.sql`), verified at exact 500-account grain ($10,159,608 MRR / $121,915,296 ARR).
+- **Day 11:** Built advanced analytical SQL (`sql/05_advanced_sql_cohorts.sql`) covering MoM MRR growth (`LAG`), cumulative MRR, top-3 industry rankings (`DENSE_RANK`), quarterly signup cohort retention, 3-month rolling churn averages, and the `v_account_health_segments` view.
